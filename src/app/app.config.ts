@@ -1,13 +1,13 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { provideHttpClient } from '@angular/common/http'; // <--- 1. AGREGAMOS ESTA IMPORTACIÓN
-
 import { routes } from './app.routes';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { jwtInterceptor } from './interceptors/jwt.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    provideHttpClient() // <--- 2. AGREGAMOS ESTA LÍNEA AQUÍ
+    // Esto hace que el interceptor pegue el token automáticamente [cite: 53, 57]
+    provideHttpClient(withInterceptors([jwtInterceptor])) 
   ]
 };

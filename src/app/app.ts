@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { LoginComponent } from './components/login/login'; // <--- Fíjate que la ruta sea correcta
+import { LoginComponent } from './components/login/login.component'; // <--- Fíjate que la ruta sea correcta
 
 @Component({
   selector: 'app-root',
