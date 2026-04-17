@@ -1,0 +1,36 @@
+<div style="text-align: center; margin-top: 50px;">
+  <h2>Crear Cuenta Nueva</h2>
+  <form [formGroup]="registroForm" (ngSubmit)="onRegister()">
+    <div>
+      <input type="text" formControlName="username" placeholder="Elige un usuario">
+      
+      <div *ngIf="username?.pending" style="color: orange;">
+        <small>Verificando disponibilidad en el servidor...</small>
+      </div>
+
+      <div *ngIf="username?.touched && username?.errors">
+        <small *ngIf="username?.hasError('required')" style="color: red;">
+          El usuario es obligatorio.
+        </small>
+        <small *ngIf="username?.hasError('minlength')" style="color: red;">
+          Mínimo 4 caracteres.
+        </small>
+        <small *ngIf="username?.hasError('usernameTaken')" style="color: red;">
+          Este nombre de usuario ya está en uso.
+        </small>
+      </div>
+
+      <div *ngIf="username?.valid && username?.value" style="color: green;">
+        <small>¡Nombre de usuario disponible!</small>
+      </div>
+    </div>
+
+    <div style="margin-top: 10px;">
+      <input type="password" formControlName="password" placeholder="Contraseña">
+    </div>
+
+    <button type="submit" [disabled]="registroForm.invalid" style="margin-top: 20px;">
+      Registrarse
+    </button>
+  </form>
+</div>

@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
-import { LoginComponent } from './components/login/login.component'; // <--- Fíjate que la ruta sea correcta
+import { RouterOutlet } from '@angular/router'; // 1. Importamos el "hueco" de rutas
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [LoginComponent], // <--- Agregamos LoginComponent aquí
+  // 2. Quitamos LoginComponent y ponemos RouterOutlet
+  imports: [RouterOutlet], 
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
